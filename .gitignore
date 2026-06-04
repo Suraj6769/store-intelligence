@@ -1,0 +1,9 @@
+﻿venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/store_intelligence.db
+events/*.jsonl
+clip/
+clips/
+dashboard/output_overlay.mp4

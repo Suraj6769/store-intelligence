@@ -1,0 +1,60 @@
+store_id: "STORE_BLR_002"
+store_name: "Brigade_Bangalore"
+
+pos_csv:
+  path: "data/Brigade_Bangalore_10_April_26.csv"
+  invoice_column: "order_id" 
+  timestamp_columns: ["order_date", "order_time"]
+  date_format: "%d-%m-%Y"
+  time_format: "%H:%M:%S"
+  basket_column: "total_amount"
+  store_id_column: "store_id"
+
+cameras:
+  cam1:
+    camera_id: "CAM_FLOOR_01"
+    description: "Main floor - Skincare left, Makeup right"
+    zones:
+      - name: "SKINCARE"
+        polygon: [[0.0, 0.0], [0.52, 0.0], [0.52, 0.75], [0.0, 0.75]]
+      - name: "MAKEUP"
+        polygon: [[0.52, 0.0], [1.0, 0.0], [1.0, 0.75], [0.52, 0.75]]
+      - name: "BATH_BODY"
+        polygon: [[0.0, 0.75], [1.0, 0.75], [1.0, 1.0], [0.0, 1.0]]
+
+  cam2:
+    camera_id: "CAM_FLOOR_02"
+    description: "Main floor - Hair/Accessories left, Makeup wall right"
+    zones:
+      - name: "HAIR"
+        polygon: [[0.0, 0.0], [0.35, 0.0], [0.35, 0.6], [0.0, 0.6]]
+      - name: "MAKEUP"
+        polygon: [[0.35, 0.0], [1.0, 0.0], [1.0, 0.85], [0.35, 0.85]]
+      - name: "PERSONAL_CARE"
+        polygon: [[0.0, 0.6], [0.35, 0.6], [0.35, 1.0], [0.0, 1.0]]
+
+  cam3:
+    camera_id: "CAM_ENTRY_01"
+    description: "Entry/Exit gate - door on right side"
+    lines:
+      - name: "ENTRY_EXIT"
+        start: [0.72, 0.35]
+        end: [0.72, 0.75]
+        direction_vector: [-1, 0]
+        required_frames: 2
+
+  cam4:
+    camera_id: "CAM_STOREROOM_01"
+    description: "Store room - staff only"
+    is_staff_zone: true
+    staff_detection:
+      enabled: true
+      auto_flag: true
+
+  cam5:
+    camera_id: "CAM_BILLING_01"
+    description: "Billing counter - left side"
+    billing_zone:
+      name: "BILLING"
+      polygon: [[0.0, 0.0], [0.55, 0.0], [0.55, 0.7], [0.0, 0.7]]
+    abandonment_timeout_sec: 300
